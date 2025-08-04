@@ -118,16 +118,34 @@ else
 // ==========
 
 // a) Mostrar los primeros 10 números naturales usando un for.
-
+for (int i = 1;i <= 10; i++)
+{
+    Console.WriteLine(i);
+}
 
 // b) Dado este array que representa las ventas de una empresa:
-//    int[] ventasMensuales = { 1000, 1200, 950, 1100 };
+int[] ventasMensuales = { 1000, 1200, 950, 1100 };
+int suma = 0;
 //    Sumar las ventas mensuales con un foreach y mostrar el total por consola.
+foreach (int i in ventasMensuales)
+{
+    suma += i;
+    //suma + i puede ser 
+    // osea va sumando de a unos cada uno de los numeros dentro del array de ventas mensuales y las va mentiendo en la variable suma y dsp mostramos suma
+}
+Console.WriteLine("Total ventas mensuales = " + suma);
+
 
 // c) Hacer una cuenta regresiva del 5 al 1 con while.
-
+int contador = 5;
+while(contador >= 1)
+{
+    Console.WriteLine(contador);
+    contador--;
+}
 // d) Simular un login: pedir usuario hasta que ingrese "admin" con do-while.
 
+ 
 
 // =============
 // 5. Funciones
