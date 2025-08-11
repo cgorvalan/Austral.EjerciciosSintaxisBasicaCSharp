@@ -1,9 +1,12 @@
-﻿// =====================
+﻿using System;
+using System.Collections.Generic;
+// =====================
 // 1. Variables y Tipos
 // =====================
 
 // a) Declarar una variable con el nombre de una empresa y mostrarla por consola.
 using System.ComponentModel.Design;
+using System.Reflection.Metadata.Ecma335;
 
 string nombreEmpresa = "Samsung";
 
@@ -154,11 +157,65 @@ while(contador >= 1)
 // a) Crear una función que reciba el ingreso mensual y devuelva el anual.
 //    Llamar a la función y mostrar el resultado en consola.
 
+        double CalcularIngresoAnual(double ingresoMensual)
+        {
+            return ingresoMensual * 12;
+        }
+double calculoIngresoAnual = CalcularIngresoAnual(5000);
+Console.WriteLine(calculoIngresoAnual);
+
 // b) Crear una función que reciba una edad y devuelva si es mayor o menor de edad.
 //    Llamar a la función y mostrar el resultado en consola.
+string EsMayorEdad(int edad)
+{
+    if (edad < 18)
+    {
+        string menorDeEdad = "Es menor de edad.";
+        return menorDeEdad;
+
+    }
+    else
+    {
+        string mayorDeEdad = "Es mayor de edad";
+        return mayorDeEdad;
+    }
+}
+string edad = EsMayorEdad(15);
+Console.WriteLine(edad);
+
+//otra forma de hacerlo es
+Console.WriteLine("IngreseEdad");
+int edad2 = Convert.ToInt32(Console.ReadLine());
+string VerificarEdad(int edad)
+{
+    if(edad < 18)
+    {
+        string minoriaDeEdad = "Es menor de edad";
+        return minoriaDeEdad;
+    }
+    else
+    {
+        string mayoriaDeEdad = "Es mayor de edad";
+        return mayoriaDeEdad;
+    }
+}
+Console.WriteLine(VerificarEdad(edad2));
 
 // c) Crear una función que reciba el precio y el tipo de cliente y devuelva el precio final con o sin descuento.
 //    Llamar a la función y mostrar el resultado en consola.
+double PrecioFinal (double precio, string tipoCliente)
+{
+    if (tipoCliente == "mayorista")
+    {
+        return precio * 0.8;
+    }
+    else
+    {
+        return precio;
+    }
+}
+double precio = PrecioFinal(900000, "mayorista");
+Console.WriteLine(precio);
 
 
 // ===================
@@ -166,10 +223,45 @@ while(contador >= 1)
 // ===================
 
 // a) Crear un array con nombres de 3 productos y mostrarlos por consola.
+string[] productos = { "computadora", "teclado", "mouse" };
+for (int i = 0; i < productos.Length; i++)
+{
+    Console.WriteLine(productos[i]);
+}
 
 // b) Crear un array con los ingresos trimestrales (double) y calcular el total anual.
-
+double[] ingresosTrimestrales = { 2000, 3000, 5000};
+double ingresos = 0;
+for (int i = 0; i<ingresosTrimestrales.Length; i++)
+{
+  ingresos = ingresos + ingresosTrimestrales[i];
+}
+Console.WriteLine(ingresos);
 // c) Mostrar el producto más vendido de un array con cantidades vendidas.
+string[] productosVendidos = {"papel", "boligoma", "lapices"};
+int[] cantidadesProductosVendidos = { 60, 92, 108 };
+int indiceMayor = 0;
+ for (int i = 0; i<cantidadesProductosVendidos.Length; i++)
+{
+    if (cantidadesProductosVendidos[i] > cantidadesProductosVendidos[indiceMayor])
+    {
+        indiceMayor = i;
+    }
+    
+}
+Console.WriteLine("El producto más vendido es: " + productosVendidos[indiceMayor] +
+                 " con " + cantidadesProductosVendidos[indiceMayor] + " unidades vendidas.");
 
 // d) Crear una lista de precios y calcular el promedio.
 //    Usar List<double> para practicar con listas.
+List<double> precios = new List<double> { 1500, 2300, 500, 1200 };
+
+double sumaPrecios = 0;
+for (int i = 0; i < precios.Count; i++)
+{
+    sumaPrecios += precios[i];
+}
+
+double promedio = sumaPrecios / precios.Count;
+
+Console.WriteLine("El promedio de precios es: " + promedio);
